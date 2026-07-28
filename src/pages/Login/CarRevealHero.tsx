@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import carBlueprint from "../../assets/defarc.png";
 import carPhoto from "../../assets/def2026.png";
 import "./CarRevealHero.css";
+import { useVelocityTrail } from "./useVelocityTrail";
 
 // viewBox = tamanho nativo do blueprint. A foto real foi escalada/posicionada
 // (medido a partir do bounding box do carro em cada imagem) pra alinhar com
@@ -14,29 +15,7 @@ const PHOTO_W = 1921;
 const PHOTO_H = 1279;
 
 const CORE_RADIUS = 215;
-
-// velocidade do cursor (unidades do viewBox por ms) que mapeia pra intensidade 0→1:
-// abaixo de SPEED_MIN o mouse "parado" não mostra nada; a partir de SPEED_MAX já
-// mostra no tamanho cheio. Quanto mais rápido o mouse se move, maior a mancha.
-const SPEED_MIN = 0.1;
-const SPEED_MAX = 1.6;
-// se não chegar nenhum novo movimento nesse tempo, considera que parou
-const IDLE_DELAY = 130;
-// suavização da velocidade (média móvel) — mais baixo = mais fluido/com mais "inércia"
-const SPEED_SMOOTHING = 0.3;
-
-// rastro: a cada tanto de distância percorrida, deixa uma mancha própria no
-// caminho, que funde com as outras (mesmo filtro goo) e encolhe sozinha, bem devagar
-const TRAIL_MIN_SPACING = 16;
-const TRAIL_MAX_POINTS = 40;
 const TRAIL_RADIUS = 150;
-const TRAIL_FADE_MS = 5400;
-
-interface TrailPoint {
-  id: number;
-  x: number;
-  y: number;
-}
 
 function TrailBlob({ x, y }: { x: number; y: number }) {
   const [shrunk, setShrunk] = useState(false);
@@ -51,84 +30,34 @@ function TrailBlob({ x, y }: { x: number; y: number }) {
 
 export function CarRevealHero() {
   const svgRef = useRef<SVGSVGElement>(null);
-  const lastMoveRef = useRef<{ x: number; y: number; t: number } | null>(null);
-  const lastTrailPointRef = useRef<{ x: number; y: number } | null>(null);
-  const smoothedSpeedRef = useRef(0);
-  const idleTimerRef = useRef<number | undefined>(undefined);
-  const nextTrailIdRef = useRef(0);
 
-  const [pointer, setPointer] = useState({ x: VIEW_W / 2, y: VIEW_H / 2 });
-  const [intensity, setIntensity] = useState(0);
-  const [trail, setTrail] = useState<TrailPoint[]>([]);
-
-  useEffect(() => () => window.clearTimeout(idleTimerRef.current), []);
-
-  function scheduleIdle() {
-    window.clearTimeout(idleTimerRef.current);
-    idleTimerRef.current = window.setTimeout(() => setIntensity(0), IDLE_DELAY);
-  }
-
-  function addTrailPoint(x: number, y: number) {
-    const last = lastTrailPointRef.current;
-    if (last && Math.hypot(x - last.x, y - last.y) < TRAIL_MIN_SPACING) return;
-    lastTrailPointRef.current = { x, y };
-
-    const id = nextTrailIdRef.current++;
-    setTrail((prev) => {
-      const next = [...prev, { id, x, y }];
-      return next.length > TRAIL_MAX_POINTS ? next.slice(next.length - TRAIL_MAX_POINTS) : next;
-    });
-    window.setTimeout(() => {
-      setTrail((prev) => prev.filter((point) => point.id !== id));
-    }, TRAIL_FADE_MS + 200);
-  }
-
-  function handleMove(event: MouseEvent<SVGSVGElement>) {
-    const svg = svgRef.current;
-    if (!svg) return;
-    const point = svg.createSVGPoint();
-    point.x = event.clientX;
-    point.y = event.clientY;
-    const ctm = svg.getScreenCTM();
-    if (!ctm) return;
-    const local = point.matrixTransform(ctm.inverse());
-
-    const now = performance.now();
-    const last = lastMoveRef.current;
-    let rawSpeed = 0;
-    if (last) {
-      const dt = Math.max(now - last.t, 1);
-      const dist = Math.hypot(local.x - last.x, local.y - last.y);
-      rawSpeed = dist / dt;
-    }
-    lastMoveRef.current = { x: local.x, y: local.y, t: now };
-
-    // média móvel em vez do valor bruto por evento — evita saltos entre
-    // amostras ruidosas e deixa o crescimento/acompanhamento mais fluido
-    smoothedSpeedRef.current += (rawSpeed - smoothedSpeedRef.current) * SPEED_SMOOTHING;
-
-    setPointer({ x: local.x, y: local.y });
-    setIntensity(
-      Math.min(1, Math.max(0, (smoothedSpeedRef.current - SPEED_MIN) / (SPEED_MAX - SPEED_MIN))),
-    );
-    addTrailPoint(local.x, local.y);
-    scheduleIdle();
-  }
-
-  function handleLeave() {
-    window.clearTimeout(idleTimerRef.current);
-    lastMoveRef.current = null;
-    lastTrailPointRef.current = null;
-    smoothedSpeedRef.current = 0;
-    setIntensity(0);
-  }
+  const { pointer, intensity, trail, handleMove, handleLeave } = useVelocityTrail({
+    speedMin: 0.1,
+    speedMax: 1.6,
+    idleDelay: 130,
+    speedSmoothing: 0.3,
+    trailMinSpacing: 16,
+    trailMaxPoints: 40,
+    trailFadeMs: 5400,
+    getLocalPoint: (clientX, clientY) => {
+      const svg = svgRef.current;
+      if (!svg) return null;
+      const point = svg.createSVGPoint();
+      point.x = clientX;
+      point.y = clientY;
+      const ctm = svg.getScreenCTM();
+      if (!ctm) return null;
+      const local = point.matrixTransform(ctm.inverse());
+      return { x: local.x, y: local.y };
+    },
+  });
 
   return (
     <svg
       ref={svgRef}
       className="car-reveal"
       viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-      onMouseMove={handleMove}
+      onMouseMove={(event) => handleMove(event.clientX, event.clientY)}
       onMouseLeave={handleLeave}
       role="img"
       aria-label="Ilustração de um veículo — mexa o mouse sobre ele para revelar detalhes"

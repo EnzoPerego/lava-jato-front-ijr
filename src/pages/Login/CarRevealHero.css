@@ -5,6 +5,9 @@
   cursor: crosshair;
   position: relative;
   z-index: 1;
+  /* o fundo branco da imagem "some" contra o que estiver atrás (a sombra
+     ambiente), sem precisar de um PNG com transparência de verdade */
+  mix-blend-mode: multiply;
 }
 
 .car-reveal__blob {

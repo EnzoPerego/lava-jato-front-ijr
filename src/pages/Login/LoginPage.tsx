@@ -1,15 +1,17 @@
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import logo from "../../assets/logo.png";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
 import { useAuth } from "../../hooks/useAuth";
+import { AmbientGoo } from "./AmbientGoo";
 import { CarRevealHero } from "./CarRevealHero";
 import "./LoginPage.css";
 
 export function LoginPage() {
   const { user, isLoading, login } = useAuth();
   const navigate = useNavigate();
+  const heroRef = useRef<HTMLDivElement>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +37,8 @@ export function LoginPage() {
 
   return (
     <div className="login-page">
-      <div className="login-page__hero">
+      <div className="login-page__hero" ref={heroRef}>
+        <AmbientGoo containerRef={heroRef} />
         <CarRevealHero />
       </div>
 

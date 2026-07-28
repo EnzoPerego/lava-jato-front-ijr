@@ -1,0 +1,158 @@
+.ambient-goo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ambient-goo__field {
+  position: absolute;
+  inset: 0;
+  filter: blur(30px) contrast(22);
+  opacity: 0.16;
+}
+
+.ambient-goo__dot,
+.ambient-goo__core,
+.ambient-goo__satellite {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: var(--color-text-secondary);
+}
+
+.ambient-goo__dot {
+  transition:
+    width 5400ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 5400ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 5400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ambient-goo__head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ambient-goo__core {
+  width: 258px;
+  height: 258px;
+  margin: -129px 0 0 -129px;
+}
+
+.ambient-goo__satellite {
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+.ambient-goo__satellite--1 {
+  width: 158px;
+  height: 158px;
+  margin: -79px 0 0 -79px;
+  animation-name: ambient-orbit-1;
+  animation-duration: 2.1s;
+}
+
+.ambient-goo__satellite--2 {
+  width: 134px;
+  height: 134px;
+  margin: -67px 0 0 -67px;
+  animation-name: ambient-orbit-2;
+  animation-duration: 2.6s;
+  animation-delay: -0.7s;
+}
+
+.ambient-goo__satellite--3 {
+  width: 115px;
+  height: 115px;
+  margin: -57px 0 0 -57px;
+  animation-name: ambient-orbit-3;
+  animation-duration: 3.1s;
+  animation-delay: -1.6s;
+}
+
+.ambient-goo__satellite--4 {
+  width: 98px;
+  height: 98px;
+  margin: -49px 0 0 -49px;
+  animation-name: ambient-orbit-4;
+  animation-duration: 1.8s;
+  animation-delay: -0.3s;
+}
+
+@keyframes ambient-orbit-1 {
+  0% {
+    transform: translate(162px, -61px) scale(1);
+  }
+  27% {
+    transform: translate(231px, 68px) scale(1.2);
+  }
+  48% {
+    transform: translate(84px, 163px) scale(0.85);
+  }
+  71% {
+    transform: translate(-107px, 56px) scale(1.1);
+  }
+  100% {
+    transform: translate(162px, -61px) scale(1);
+  }
+}
+
+@keyframes ambient-orbit-2 {
+  0% {
+    transform: translate(-152px, 84px) scale(0.9);
+  }
+  33% {
+    transform: translate(-196px, -79px) scale(1.15);
+  }
+  60% {
+    transform: translate(-28px, -155px) scale(1);
+  }
+  84% {
+    transform: translate(101px, -28px) scale(0.8);
+  }
+  100% {
+    transform: translate(-152px, 84px) scale(0.9);
+  }
+}
+
+@keyframes ambient-orbit-3 {
+  0% {
+    transform: translate(56px, 173px) scale(1);
+  }
+  30% {
+    transform: translate(-112px, 129px) scale(0.75);
+  }
+  55% {
+    transform: translate(-173px, -40px) scale(1.2);
+  }
+  80% {
+    transform: translate(28px, -112px) scale(0.95);
+  }
+  100% {
+    transform: translate(56px, 173px) scale(1);
+  }
+}
+
+@keyframes ambient-orbit-4 {
+  0% {
+    transform: translate(-68px, -163px) scale(1.05);
+  }
+  38% {
+    transform: translate(129px, -129px) scale(0.85);
+  }
+  66% {
+    transform: translate(168px, 51px) scale(1.15);
+  }
+  90% {
+    transform: translate(-23px, 124px) scale(0.9);
+  }
+  100% {
+    transform: translate(-68px, -163px) scale(1.05);
+  }
+}
