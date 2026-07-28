@@ -1,0 +1,22 @@
+.metric-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.metric-card__label {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.metric-card__value {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.metric-card__hint {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}

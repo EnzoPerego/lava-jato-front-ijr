@@ -1,0 +1,27 @@
+.ui-table-wrapper {
+  overflow-x: auto;
+}
+
+.ui-table {
+  font-size: var(--font-size-sm);
+}
+
+.ui-table th,
+.ui-table td {
+  text-align: left;
+  padding: var(--space-3) var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.ui-table th {
+  color: var(--color-text-muted);
+  font-weight: 600;
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ui-table tbody tr:hover {
+  background: var(--color-page);
+}

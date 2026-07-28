@@ -1,0 +1,150 @@
+/*
+ * Design tokens — paleta neutra provisória (validada para contraste/CVD).
+ * Troque só os valores hex aqui quando a identidade visual da marca chegar;
+ * nenhum componente deve referenciar cor "crua", sempre via var(--...).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* superfícies */
+  --color-surface: #fcfcfb;
+  --color-page: #f9f9f7;
+  --color-surface-raised: #ffffff;
+  --color-border: rgba(11, 11, 11, 0.1);
+  --color-border-strong: #c3c2b7;
+
+  /* tinta / texto */
+  --color-text-primary: #0b0b0b;
+  --color-text-secondary: #52514e;
+  --color-text-muted: #898781;
+  --color-text-on-accent: #ffffff;
+
+  /* marca / ação — trocar aqui quando a paleta oficial chegar */
+  --color-primary: #2a78d6;
+  --color-primary-hover: #1c5cab;
+  --color-primary-surface: #cde2fb;
+
+  /* paleta categórica (gráficos com múltiplas séries) — ordem fixa, não ciclar */
+  --color-series-1: #2a78d6; /* clientes atendidos */
+  --color-series-2: #1baf7a; /* faturamento */
+  --color-series-3: #eda100;
+  --color-series-4: #e87ba4;
+  --color-series-5: #4a3aa7;
+  --color-series-6: #e34948;
+
+  /* status (fixo, nunca reaproveitado como série) */
+  --color-status-good: #0ca30c;
+  --color-status-warning: #fab219;
+  --color-status-serious: #ec835a;
+  --color-status-critical: #d03b3b;
+
+  /* gráficos */
+  --color-chart-grid: #e1e0d9;
+  --color-chart-axis: #c3c2b7;
+
+  /* espaçamento */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* tipografia */
+  --font-family-base: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+  --font-size-hero: 2.5rem;
+
+  /* forma */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(11, 11, 11, 0.06);
+  --shadow-md: 0 4px 16px rgba(11, 11, 11, 0.08);
+
+  /* layout */
+  --sidebar-width: 240px;
+  --header-height: 64px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+
+    --color-surface: #1a1a19;
+    --color-page: #0d0d0d;
+    --color-surface-raised: #232322;
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-border-strong: #383835;
+
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #c3c2b7;
+    --color-text-muted: #898781;
+    --color-text-on-accent: #ffffff;
+
+    --color-primary: #3987e5;
+    --color-primary-hover: #5598e7;
+    --color-primary-surface: #184f95;
+
+    --color-series-1: #3987e5;
+    --color-series-2: #199e70;
+    --color-series-3: #c98500;
+    --color-series-4: #d55181;
+    --color-series-5: #9085e9;
+    --color-series-6: #e66767;
+
+    --color-status-good: #0ca30c;
+    --color-status-warning: #fab219;
+    --color-status-serious: #ec835a;
+    --color-status-critical: #d03b3b;
+
+    --color-chart-grid: #2c2c2a;
+    --color-chart-axis: #383835;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-surface: #1a1a19;
+  --color-page: #0d0d0d;
+  --color-surface-raised: #232322;
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-strong: #383835;
+
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #c3c2b7;
+  --color-text-muted: #898781;
+  --color-text-on-accent: #ffffff;
+
+  --color-primary: #3987e5;
+  --color-primary-hover: #5598e7;
+  --color-primary-surface: #184f95;
+
+  --color-series-1: #3987e5;
+  --color-series-2: #199e70;
+  --color-series-3: #c98500;
+  --color-series-4: #d55181;
+  --color-series-5: #9085e9;
+  --color-series-6: #e66767;
+
+  --color-status-good: #0ca30c;
+  --color-status-warning: #fab219;
+  --color-status-serious: #ec835a;
+  --color-status-critical: #d03b3b;
+
+  --color-chart-grid: #2c2c2a;
+  --color-chart-axis: #383835;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
