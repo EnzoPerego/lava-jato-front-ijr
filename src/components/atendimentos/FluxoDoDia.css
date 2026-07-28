@@ -1,0 +1,99 @@
+.fluxo-do-dia__summary {
+  display: flex;
+  gap: var(--space-5);
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.fluxo-do-dia__empty {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.fluxo-do-dia__status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.fluxo-do-dia__status--em_andamento {
+  background: var(--color-status-warning);
+  color: var(--color-text-on-accent);
+}
+
+.fluxo-do-dia__status--concluido {
+  background: var(--color-status-good);
+  color: var(--color-text-on-accent);
+}
+
+.fluxo-do-dia__status--cancelado {
+  background: var(--color-border-strong);
+  color: var(--color-text-secondary);
+}
+
+.fluxo-do-dia__row-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.fluxo-do-dia__link {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  padding: 0;
+}
+
+.fluxo-do-dia__link--danger {
+  color: var(--color-status-critical);
+}
+
+.fluxo-do-dia__finalize-row td,
+.fluxo-do-dia__photos-row td {
+  background: var(--color-page);
+}
+
+.fluxo-do-dia__no-photos {
+  color: var(--color-text-muted);
+}
+
+.fluxo-do-dia__photos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.fluxo-do-dia__photos-grid img {
+  width: 84px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+}
+
+.fluxo-do-dia__finalize-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--space-4);
+}
+
+.fluxo-do-dia__finalize-form label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.fluxo-do-dia__finalize-form input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
+  font-size: var(--font-size-sm);
+}

@@ -1,0 +1,21 @@
+.atendimentos-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.atendimentos-page__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.atendimentos-page__subtitle {
+  font-size: var(--font-size-md);
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+}
+
+.atendimentos-page__empty {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}

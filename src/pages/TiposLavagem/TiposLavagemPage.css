@@ -1,54 +1,44 @@
-.data-entry-page {
+.tipos-lavagem-page {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-  max-width: 900px;
 }
 
-.data-entry-page__title {
+.tipos-lavagem-page__title {
   font-size: var(--font-size-xl);
   font-weight: 700;
 }
 
-.data-entry-page__subtitle {
-  font-size: var(--font-size-md);
-  font-weight: 600;
-  margin-bottom: var(--space-3);
-}
-
-.data-entry-page__form {
+.tipos-lavagem-page__form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: var(--space-4);
   align-items: end;
 }
 
-.data-entry-page__actions {
-  display: flex;
-  gap: var(--space-3);
+.tipos-lavagem-page__actions {
   grid-column: 1 / -1;
 }
 
-.data-entry-page__message {
+.tipos-lavagem-page__message {
   grid-column: 1 / -1;
   font-size: var(--font-size-sm);
   margin: 0;
 }
 
-.data-entry-page__message--success {
-  color: var(--color-status-good);
-}
-
-.data-entry-page__message--error {
+.tipos-lavagem-page__message--error {
   color: var(--color-status-critical);
 }
 
-.data-entry-page__empty {
-  color: var(--color-text-muted);
+.tipos-lavagem-page__price-input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2);
   font-size: var(--font-size-sm);
+  width: 100px;
 }
 
-.data-entry-page__edit-link {
+.tipos-lavagem-page__link {
   border: none;
   background: none;
   color: var(--color-primary);

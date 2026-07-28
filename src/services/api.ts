@@ -1,9 +1,12 @@
 import axios from "axios";
 import type {
+  Atendimento,
+  ClienteSugestao,
   DashboardMetrics,
+  FluxoDoDiaResponse,
   LoginResponse,
-  OperationalRecord,
   PeriodFilter,
+  TipoLavagem,
   User,
   UserCreateResult,
   UserRole,
@@ -96,37 +99,72 @@ export async function resetUserPassword(id: string): Promise<{ temporary_passwor
   return data;
 }
 
-// --- operational records ---
+// --- tipos de lavagem ---
 
-export interface RecordPayload {
-  record_date: string;
-  clients_served: number;
-  revenue: number;
-  avg_service_time_minutes: number;
-  satisfaction_score: number | null;
-  notes: string | null;
-}
-
-export async function listRecords(
-  period: PeriodFilter,
-  employeeId?: string,
-): Promise<OperationalRecord[]> {
-  const { data } = await apiClient.get<OperationalRecord[]>("/records", {
-    params: { period, employee_id: employeeId },
+export async function listTiposLavagem(onlyActive = false): Promise<TipoLavagem[]> {
+  const { data } = await apiClient.get<TipoLavagem[]>("/tipos-lavagem", {
+    params: { only_active: onlyActive },
   });
   return data;
 }
 
-export async function createRecord(payload: RecordPayload): Promise<OperationalRecord> {
-  const { data } = await apiClient.post<OperationalRecord>("/records", payload);
+export async function createTipoLavagem(payload: {
+  nome: string;
+  preco: number;
+}): Promise<TipoLavagem> {
+  const { data } = await apiClient.post<TipoLavagem>("/tipos-lavagem", payload);
   return data;
 }
 
-export async function updateRecord(
+export async function updateTipoLavagem(
   id: string,
-  payload: Partial<RecordPayload>,
-): Promise<OperationalRecord> {
-  const { data } = await apiClient.put<OperationalRecord>(`/records/${id}`, payload);
+  payload: { nome?: string; preco?: number; ativo?: boolean },
+): Promise<TipoLavagem> {
+  const { data } = await apiClient.put<TipoLavagem>(`/tipos-lavagem/${id}`, payload);
+  return data;
+}
+
+// --- atendimentos ---
+
+export async function buscarClientes(query: string): Promise<ClienteSugestao[]> {
+  const { data } = await apiClient.get<ClienteSugestao[]>("/atendimentos/clientes/buscar", {
+    params: { q: query },
+  });
+  return data;
+}
+
+export interface AtendimentoCreatePayload {
+  cliente_nome: string;
+  cliente_email: string;
+  cliente_telefone: string;
+  veiculo_modelo: string;
+  veiculo_placa: string;
+  tipo_lavagem_id: string;
+  termos_aceitos: boolean;
+  assinatura_base64: string;
+  fotos_base64: string[];
+}
+
+export async function createAtendimento(payload: AtendimentoCreatePayload): Promise<Atendimento> {
+  const { data } = await apiClient.post<Atendimento>("/atendimentos", payload);
+  return data;
+}
+
+export async function getAtendimentoFotos(id: string): Promise<string[]> {
+  const { data } = await apiClient.get<string[]>(`/atendimentos/${id}/fotos`);
+  return data;
+}
+
+export async function finalizarAtendimento(
+  id: string,
+  payload: { duracao_minutos: number | null; observacoes: string | null },
+): Promise<Atendimento> {
+  const { data } = await apiClient.put<Atendimento>(`/atendimentos/${id}/finalizar`, payload);
+  return data;
+}
+
+export async function cancelarAtendimento(id: string): Promise<Atendimento> {
+  const { data } = await apiClient.put<Atendimento>(`/atendimentos/${id}/cancelar`);
   return data;
 }
 
@@ -135,6 +173,13 @@ export async function updateRecord(
 export async function getDashboardMetrics(period: PeriodFilter): Promise<DashboardMetrics> {
   const { data } = await apiClient.get<DashboardMetrics>("/dashboard/metrics", {
     params: { period },
+  });
+  return data;
+}
+
+export async function getFluxoDia(date?: string): Promise<FluxoDoDiaResponse> {
+  const { data } = await apiClient.get<FluxoDoDiaResponse>("/dashboard/fluxo-dia", {
+    params: date ? { date } : undefined,
   });
   return data;
 }

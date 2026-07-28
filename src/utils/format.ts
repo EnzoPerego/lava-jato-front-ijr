@@ -18,10 +18,6 @@ export function formatMinutes(value: number | null): string {
   return value === null ? "—" : `${Math.round(value)} min`;
 }
 
-export function formatScore(value: number | null): string {
-  return value === null ? "—" : `${value.toFixed(1)} / 10`;
-}
-
 export function formatDateBR(isoDate: string): string {
   const [year, month, day] = isoDate.split("-");
   return `${day}/${month}/${year}`;

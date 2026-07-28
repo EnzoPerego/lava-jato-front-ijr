@@ -3,6 +3,10 @@ import logo from "../../assets/logo.png";
 import { useAuth } from "../../hooks/useAuth";
 import "./Sidebar.css";
 
+function linkClassName({ isActive }: { isActive: boolean }) {
+  return isActive ? "sidebar__link sidebar__link--active" : "sidebar__link";
+}
+
 export function Sidebar() {
   const { user } = useAuth();
 
@@ -11,25 +15,46 @@ export function Sidebar() {
       <div className="sidebar__brand">
         <img src={logo} alt="Lava-Rápido Nogueira" className="sidebar__logo" />
       </div>
-      <ul className="sidebar__nav">
-        <li>
-          <NavLink to="/dashboard" className={({ isActive }) => (isActive ? "sidebar__link sidebar__link--active" : "sidebar__link")}>
-            Dashboard
-          </NavLink>
-        </li>
-        <li>
-          <NavLink to="/lancamentos" className={({ isActive }) => (isActive ? "sidebar__link sidebar__link--active" : "sidebar__link")}>
-            Lançar dados
-          </NavLink>
-        </li>
-        {user?.role === "admin" && (
+
+      <div className="sidebar__section">
+        <span className="sidebar__section-title">Visão geral</span>
+        <ul className="sidebar__nav">
           <li>
-            <NavLink to="/usuarios" className={({ isActive }) => (isActive ? "sidebar__link sidebar__link--active" : "sidebar__link")}>
-              Usuários
+            <NavLink to="/dashboard" className={linkClassName}>
+              Dashboard
             </NavLink>
           </li>
-        )}
-      </ul>
+        </ul>
+      </div>
+
+      <div className="sidebar__section">
+        <span className="sidebar__section-title">Operação</span>
+        <ul className="sidebar__nav">
+          <li>
+            <NavLink to="/atendimentos" className={linkClassName}>
+              Atendimentos
+            </NavLink>
+          </li>
+        </ul>
+      </div>
+
+      {user?.role === "admin" && (
+        <div className="sidebar__section">
+          <span className="sidebar__section-title">Administração</span>
+          <ul className="sidebar__nav">
+            <li>
+              <NavLink to="/usuarios" className={linkClassName}>
+                Usuários
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/tipos-lavagem" className={linkClassName}>
+                Tipos de Lavagem
+              </NavLink>
+            </li>
+          </ul>
+        </div>
+      )}
     </nav>
   );
 }

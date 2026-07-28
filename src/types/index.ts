@@ -32,19 +32,6 @@ export interface UserCreateResult extends User {
   temporary_password: string;
 }
 
-export interface OperationalRecord {
-  id: string;
-  record_date: string;
-  employee_id: string;
-  clients_served: number;
-  revenue: number;
-  avg_service_time_minutes: number;
-  satisfaction_score: number | null;
-  notes: string | null;
-  created_at: string;
-  updated_at: string;
-}
-
 export type PeriodFilter = "week" | "month";
 
 export interface DailyPoint {
@@ -57,8 +44,7 @@ export interface EmployeeProductivity {
   employee_id: string;
   employee_name: string;
   clients_served: number;
-  days_worked: number;
-  satisfaction_score: number | null;
+  revenue: number;
 }
 
 export interface DashboardMetrics {
@@ -67,7 +53,53 @@ export interface DashboardMetrics {
   clients_served: number;
   revenue: number;
   avg_service_time_minutes: number | null;
-  satisfaction_score: number | null;
   daily_series: DailyPoint[];
   productivity: EmployeeProductivity[];
+}
+
+export interface TipoLavagem {
+  id: string;
+  nome: string;
+  preco: number;
+  ativo: boolean;
+  created_at: string;
+}
+
+export type AtendimentoStatus = "em_andamento" | "concluido" | "cancelado";
+
+export interface Atendimento {
+  id: string;
+  cliente_nome: string;
+  cliente_email: string;
+  cliente_telefone: string;
+  veiculo_modelo: string;
+  veiculo_placa: string;
+  tipo_lavagem_id: string;
+  tipo_lavagem_nome: string;
+  valor: number;
+  funcionario_id: string;
+  funcionario_nome: string;
+  status: AtendimentoStatus;
+  termos_aceitos: boolean;
+  fotos_count: number;
+  iniciado_em: string;
+  concluido_em: string | null;
+  duracao_minutos: number | null;
+  observacoes: string | null;
+}
+
+export interface FluxoDoDiaResponse {
+  date: string;
+  atendimentos: Atendimento[];
+  total_concluidos: number;
+  total_em_andamento: number;
+  esperado: number | null;
+}
+
+export interface ClienteSugestao {
+  cliente_nome: string;
+  cliente_email: string | null;
+  cliente_telefone: string;
+  veiculo_modelo: string;
+  veiculo_placa: string;
 }

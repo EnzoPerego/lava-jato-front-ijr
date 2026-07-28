@@ -6,7 +6,7 @@ import { PeriodFilter } from "../../components/dashboard/PeriodFilter";
 import { Card } from "../../components/ui/Card";
 import { useDashboardData } from "../../hooks/useDashboardData";
 import type { PeriodFilter as PeriodFilterType } from "../../types";
-import { formatCurrency, formatDateBR, formatMinutes, formatNumber, formatScore } from "../../utils/format";
+import { formatCurrency, formatDateBR, formatMinutes, formatNumber } from "../../utils/format";
 import "./DashboardPage.css";
 
 export function DashboardPage() {
@@ -50,7 +50,6 @@ export function DashboardPage() {
               value={avgProductivity === null ? "—" : `${formatNumber(Math.round(avgProductivity))} /func.`}
               hint="atendimentos por funcionário no período"
             />
-            <MetricCard label="Satisfação dos clientes" value={formatScore(metrics.satisfaction_score)} />
           </div>
 
           <div className="dashboard-page__grid dashboard-page__grid--charts">

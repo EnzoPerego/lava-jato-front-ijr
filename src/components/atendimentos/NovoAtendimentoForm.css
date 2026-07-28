@@ -1,0 +1,68 @@
+.novo-atendimento-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.novo-atendimento-form__busca,
+.novo-atendimento-form__valor,
+.novo-atendimento-form__termos,
+.novo-atendimento-form__signature,
+.novo-atendimento-form__photos,
+.novo-atendimento-form__actions,
+.novo-atendimento-form__message {
+  grid-column: 1 / -1;
+}
+
+.novo-atendimento-form__busca {
+  max-width: 420px;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.novo-atendimento-form__valor {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  margin: 0;
+}
+
+.novo-atendimento-form__photos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.novo-atendimento-form__checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.novo-atendimento-form__link {
+  color: var(--color-primary);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.novo-atendimento-form__signature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: 480px;
+}
+
+.novo-atendimento-form__message {
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.novo-atendimento-form__message--success {
+  color: var(--color-status-good);
+}
+
+.novo-atendimento-form__message--error {
+  color: var(--color-status-critical);
+}
