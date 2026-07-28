@@ -10,10 +10,14 @@
 }
 
 .sidebar__brand {
-  font-weight: 700;
-  font-size: var(--font-size-md);
   padding: 0 var(--space-2);
-  color: var(--color-primary);
+}
+
+.sidebar__logo {
+  width: 100%;
+  max-width: 160px;
+  height: auto;
+  display: block;
 }
 
 .sidebar__nav {

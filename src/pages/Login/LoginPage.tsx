@@ -1,8 +1,10 @@
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
+import logo from "../../assets/logo.png";
 import { Button } from "../../components/ui/Button";
 import { Input } from "../../components/ui/Input";
 import { useAuth } from "../../hooks/useAuth";
+import { CarRevealHero } from "./CarRevealHero";
 import "./LoginPage.css";
 
 export function LoginPage() {
@@ -33,33 +35,39 @@ export function LoginPage() {
 
   return (
     <div className="login-page">
-      <form className="login-page__card" onSubmit={handleSubmit}>
-        <h1 className="login-page__title">Lava-Rápido Nogueira</h1>
-        <p className="login-page__subtitle">Acesse o painel de gestão</p>
+      <div className="login-page__hero">
+        <CarRevealHero />
+      </div>
 
-        <Input
-          label="E-mail"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          autoComplete="username"
-          required
-        />
-        <Input
-          label="Senha"
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          autoComplete="current-password"
-          required
-        />
+      <div className="login-page__panel">
+        <form className="login-page__card" onSubmit={handleSubmit}>
+          <img src={logo} alt="Lava-Rápido Nogueira" className="login-page__logo" />
+          <p className="login-page__subtitle">Acesse o painel de gestão</p>
 
-        {error && <p className="login-page__error">{error}</p>}
+          <Input
+            label="E-mail"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            autoComplete="username"
+            required
+          />
+          <Input
+            label="Senha"
+            type="password"
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            autoComplete="current-password"
+            required
+          />
 
-        <Button type="submit" disabled={isSubmitting}>
-          {isSubmitting ? "Entrando..." : "Entrar"}
-        </Button>
-      </form>
+          {error && <p className="login-page__error">{error}</p>}
+
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? "Entrando..." : "Entrar"}
+          </Button>
+        </form>
+      </div>
     </div>
   );
 }

@@ -1,4 +1,5 @@
 import { NavLink } from "react-router-dom";
+import logo from "../../assets/logo.png";
 import { useAuth } from "../../hooks/useAuth";
 import "./Sidebar.css";
 
@@ -7,7 +8,9 @@ export function Sidebar() {
 
   return (
     <nav className="sidebar" aria-label="Navegação principal">
-      <div className="sidebar__brand">Lava-Rápido Nogueira</div>
+      <div className="sidebar__brand">
+        <img src={logo} alt="Lava-Rápido Nogueira" className="sidebar__logo" />
+      </div>
       <ul className="sidebar__nav">
         <li>
           <NavLink to="/dashboard" className={({ isActive }) => (isActive ? "sidebar__link sidebar__link--active" : "sidebar__link")}>
