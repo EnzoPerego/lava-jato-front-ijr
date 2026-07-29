@@ -5,7 +5,7 @@ import type {
   DashboardMetrics,
   FluxoDoDiaResponse,
   LoginResponse,
-  PeriodFilter,
+  QuickPeriod,
   TipoLavagem,
   User,
   UserCreateResult,
@@ -143,6 +143,7 @@ export interface AtendimentoCreatePayload {
   termos_aceitos: boolean;
   assinatura_base64: string;
   fotos_base64: string[];
+  itens_declarados: string | null;
 }
 
 export async function createAtendimento(payload: AtendimentoCreatePayload): Promise<Atendimento> {
@@ -155,9 +156,16 @@ export async function getAtendimentoFotos(id: string): Promise<string[]> {
   return data;
 }
 
+export interface AtendimentoFinalizarPayload {
+  duracao_minutos: number | null;
+  observacoes: string | null;
+  assinatura_entrega_base64: string | null;
+  entrega_sem_cliente: boolean;
+}
+
 export async function finalizarAtendimento(
   id: string,
-  payload: { duracao_minutos: number | null; observacoes: string | null },
+  payload: AtendimentoFinalizarPayload,
 ): Promise<Atendimento> {
   const { data } = await apiClient.put<Atendimento>(`/atendimentos/${id}/finalizar`, payload);
   return data;
@@ -170,9 +178,21 @@ export async function cancelarAtendimento(id: string): Promise<Atendimento> {
 
 // --- dashboard ---
 
-export async function getDashboardMetrics(period: PeriodFilter): Promise<DashboardMetrics> {
+export interface DashboardMetricsQuery {
+  period?: QuickPeriod;
+  startDate?: string;
+  endDate?: string;
+  employeeId?: string;
+}
+
+export async function getDashboardMetrics(query: DashboardMetricsQuery): Promise<DashboardMetrics> {
   const { data } = await apiClient.get<DashboardMetrics>("/dashboard/metrics", {
-    params: { period },
+    params: {
+      period: query.period,
+      start_date: query.startDate,
+      end_date: query.endDate,
+      employee_id: query.employeeId,
+    },
   });
   return data;
 }

@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
 import { getDashboardMetrics } from "../services/api";
-import type { DashboardMetrics, PeriodFilter } from "../types";
+import type { DashboardMetrics, QuickPeriod } from "../types";
 
-export function useDashboardData(period: PeriodFilter) {
+interface UseDashboardDataParams {
+  period?: QuickPeriod;
+  startDate?: string;
+  endDate?: string;
+  employeeId?: string;
+}
+
+export function useDashboardData({ period, startDate, endDate, employeeId }: UseDashboardDataParams) {
   const [metrics, setMetrics] = useState<DashboardMetrics | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -12,7 +19,7 @@ export function useDashboardData(period: PeriodFilter) {
     setIsLoading(true);
     setError(null);
 
-    getDashboardMetrics(period)
+    getDashboardMetrics({ period, startDate, endDate, employeeId })
       .then((data) => {
         if (!cancelled) setMetrics(data);
       })
@@ -26,7 +33,7 @@ export function useDashboardData(period: PeriodFilter) {
     return () => {
       cancelled = true;
     };
-  }, [period]);
+  }, [period, startDate, endDate, employeeId]);
 
   return { metrics, isLoading, error };
 }

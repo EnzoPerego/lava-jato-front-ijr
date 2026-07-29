@@ -1,0 +1,48 @@
+.finalizar-modal__row {
+  display: flex;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.finalizar-modal__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  flex: 1;
+  min-width: 140px;
+}
+
+.finalizar-modal__field input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.finalizar-modal__checkbox {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.finalizar-modal__signature {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.finalizar-modal__error {
+  color: var(--color-status-critical);
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.finalizar-modal__actions {
+  display: flex;
+  gap: var(--space-3);
+}

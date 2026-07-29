@@ -10,6 +10,7 @@
 .novo-atendimento-form__termos,
 .novo-atendimento-form__signature,
 .novo-atendimento-form__photos,
+.novo-atendimento-form__itens,
 .novo-atendimento-form__actions,
 .novo-atendimento-form__message {
   grid-column: 1 / -1;
@@ -31,6 +32,59 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
+}
+
+.novo-atendimento-form__itens {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  max-width: 480px;
+}
+
+.novo-atendimento-form__itens-toggle {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.novo-atendimento-form__itens-toggle:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.novo-atendimento-form__itens-toggle:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.novo-atendimento-form__itens-texto {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.novo-atendimento-form__itens-texto:disabled {
+  background: var(--color-page);
+  color: var(--color-text-muted);
+}
+
+.novo-atendimento-form__itens-lock {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-status-warning);
+  font-weight: 600;
 }
 
 .novo-atendimento-form__checkbox {

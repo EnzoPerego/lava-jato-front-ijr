@@ -1,6 +1,19 @@
 .period-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.period-filter__body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.period-filter__options {
   display: inline-flex;
-  background: var(--color-surface);
+  background: var(--color-page);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-sm);
   padding: var(--space-1);
@@ -10,15 +23,40 @@
 .period-filter__option {
   border: none;
   background: transparent;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-4);
   border-radius: var(--radius-sm);
   font-size: var(--font-size-sm);
   font-weight: 600;
   color: var(--color-text-secondary);
   cursor: pointer;
+  white-space: nowrap;
+}
+
+.period-filter__option:hover {
+  color: var(--color-text-primary);
 }
 
 .period-filter__option--active {
-  background: var(--color-primary-surface);
+  background: var(--color-surface);
   color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.period-filter__custom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.period-filter__date {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-primary);
+}
+
+.period-filter__custom-sep {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
 }

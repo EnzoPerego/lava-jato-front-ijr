@@ -3,9 +3,11 @@ import "./SignaturePad.css";
 
 interface SignaturePadProps {
   onChange: (dataUrl: string | null) => void;
+  /** disparado uma vez, no primeiro toque/traço — antes mesmo de terminar a assinatura */
+  onStart?: () => void;
 }
 
-export function SignaturePad({ onChange }: SignaturePadProps) {
+export function SignaturePad({ onChange, onStart }: SignaturePadProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const drawingRef = useRef(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
@@ -35,6 +37,7 @@ export function SignaturePad({ onChange }: SignaturePadProps) {
     canvasRef.current?.setPointerCapture(event.pointerId);
     drawingRef.current = true;
     lastPointRef.current = getPoint(event);
+    onStart?.();
   }
 
   function handlePointerMove(event: ReactPointerEvent<HTMLCanvasElement>) {

@@ -5,6 +5,7 @@ import { formatCurrency } from "../../utils/format";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { Select } from "../ui/Select";
+import { LockIcon } from "../ui/icons";
 import { ClienteSearch } from "./ClienteSearch";
 import { PhotoPicker } from "./PhotoPicker";
 import { SignaturePad } from "./SignaturePad";
@@ -29,6 +30,9 @@ export function NovoAtendimentoForm({ tipos, onCreated }: NovoAtendimentoFormPro
   const [termosAceitos, setTermosAceitos] = useState(false);
   const [assinatura, setAssinatura] = useState<string | null>(null);
   const [fotos, setFotos] = useState<string[]>([]);
+  const [itensAbertos, setItensAbertos] = useState(false);
+  const [itensTexto, setItensTexto] = useState("");
+  const [itensTravados, setItensTravados] = useState(false);
   const [signatureKey, setSignatureKey] = useState(0);
   const [isSaving, setIsSaving] = useState(false);
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
@@ -63,12 +67,16 @@ export function NovoAtendimentoForm({ tipos, onCreated }: NovoAtendimentoFormPro
         termos_aceitos: termosAceitos,
         assinatura_base64: assinatura,
         fotos_base64: fotos,
+        itens_declarados: itensAbertos && itensTexto.trim() ? itensTexto.trim() : null,
       });
       setMessage({ type: "success", text: "Atendimento iniciado com sucesso." });
       setForm(EMPTY_FORM);
       setTermosAceitos(false);
       setAssinatura(null);
       setFotos([]);
+      setItensAbertos(false);
+      setItensTexto("");
+      setItensTravados(false);
       setSignatureKey((key) => key + 1);
       onCreated();
     } catch {
@@ -140,6 +148,33 @@ export function NovoAtendimentoForm({ tipos, onCreated }: NovoAtendimentoFormPro
         <PhotoPicker photos={fotos} onChange={setFotos} />
       </div>
 
+      <div className="novo-atendimento-form__itens">
+        <span className="ui-field__label">Pertences no veículo</span>
+        <button
+          type="button"
+          className="novo-atendimento-form__itens-toggle"
+          disabled={itensTravados}
+          onClick={() => setItensAbertos((open) => !open)}
+        >
+          {itensAbertos ? "Cancelar declaração" : "Estou deixando algo no carro"}
+        </button>
+        {itensAbertos && (
+          <textarea
+            className="novo-atendimento-form__itens-texto"
+            placeholder="O que está sendo deixado? (ex: notebook no banco de trás)"
+            value={itensTexto}
+            onChange={(e) => setItensTexto(e.target.value)}
+            disabled={itensTravados}
+            rows={2}
+          />
+        )}
+        {itensTravados && (
+          <span className="novo-atendimento-form__itens-lock">
+            <LockIcon /> Travado após o início da assinatura
+          </span>
+        )}
+      </div>
+
       <div className="novo-atendimento-form__termos">
         <label className="novo-atendimento-form__checkbox">
           <input
@@ -161,7 +196,7 @@ export function NovoAtendimentoForm({ tipos, onCreated }: NovoAtendimentoFormPro
 
       <div className="novo-atendimento-form__signature">
         <span className="ui-field__label">Assinatura do cliente</span>
-        <SignaturePad key={signatureKey} onChange={setAssinatura} />
+        <SignaturePad key={signatureKey} onChange={setAssinatura} onStart={() => setItensTravados(true)} />
       </div>
 
       <div className="novo-atendimento-form__actions">

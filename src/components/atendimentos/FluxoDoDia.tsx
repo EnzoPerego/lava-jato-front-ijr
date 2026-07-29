@@ -1,10 +1,11 @@
 import { Fragment, useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
-import { cancelarAtendimento, finalizarAtendimento, getAtendimentoFotos } from "../../services/api";
+import { cancelarAtendimento, getAtendimentoFotos } from "../../services/api";
 import type { Atendimento, FluxoDoDiaResponse } from "../../types";
 import { formatCurrency } from "../../utils/format";
-import { Button } from "../ui/Button";
 import { Table } from "../ui/Table";
+import { BagIcon } from "../ui/icons";
+import { FinalizarAtendimentoModal } from "./FinalizarAtendimentoModal";
 import "./FluxoDoDia.css";
 
 interface FluxoDoDiaProps {
@@ -22,16 +23,9 @@ function formatHora(iso: string): string {
   return new Date(iso).toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
 }
 
-function elapsedMinutes(iso: string): number {
-  return Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000));
-}
-
 export function FluxoDoDia({ fluxo, onChanged }: FluxoDoDiaProps) {
   const { user } = useAuth();
-  const [finalizingId, setFinalizingId] = useState<string | null>(null);
-  const [duracao, setDuracao] = useState("");
-  const [observacoes, setObservacoes] = useState("");
-  const [isSaving, setIsSaving] = useState(false);
+  const [finalizingAtendimento, setFinalizingAtendimento] = useState<Atendimento | null>(null);
   const [viewingPhotosId, setViewingPhotosId] = useState<string | null>(null);
   const [photosById, setPhotosById] = useState<Record<string, string[]>>({});
   const [isLoadingPhotos, setIsLoadingPhotos] = useState(false);
@@ -50,26 +44,6 @@ export function FluxoDoDia({ fluxo, onChanged }: FluxoDoDiaProps) {
       } finally {
         setIsLoadingPhotos(false);
       }
-    }
-  }
-
-  function startFinalize(atendimento: Atendimento) {
-    setFinalizingId(atendimento.id);
-    setDuracao(String(elapsedMinutes(atendimento.iniciado_em)));
-    setObservacoes("");
-  }
-
-  async function confirmFinalize(id: string) {
-    setIsSaving(true);
-    try {
-      await finalizarAtendimento(id, {
-        duracao_minutos: duracao ? Number(duracao) : null,
-        observacoes: observacoes || null,
-      });
-      setFinalizingId(null);
-      onChanged();
-    } finally {
-      setIsSaving(false);
     }
   }
 
@@ -116,7 +90,14 @@ export function FluxoDoDia({ fluxo, onChanged }: FluxoDoDiaProps) {
               <Fragment key={atendimento.id}>
                 <tr>
                   <td>{formatHora(atendimento.iniciado_em)}</td>
-                  <td>{atendimento.cliente_nome}</td>
+                  <td>
+                    {atendimento.cliente_nome}
+                    {atendimento.itens_declarados && (
+                      <span className="fluxo-do-dia__itens" title={atendimento.itens_declarados}>
+                        <BagIcon /> pertences declarados
+                      </span>
+                    )}
+                  </td>
                   <td>
                     {atendimento.veiculo_modelo} — {atendimento.veiculo_placa}
                   </td>
@@ -147,7 +128,7 @@ export function FluxoDoDia({ fluxo, onChanged }: FluxoDoDiaProps) {
                         <button
                           type="button"
                           className="fluxo-do-dia__link"
-                          onClick={() => startFinalize(atendimento)}
+                          onClick={() => setFinalizingAtendimento(atendimento)}
                         >
                           Finalizar
                         </button>
@@ -177,45 +158,21 @@ export function FluxoDoDia({ fluxo, onChanged }: FluxoDoDiaProps) {
                     </td>
                   </tr>
                 )}
-                {finalizingId === atendimento.id && (
-                  <tr className="fluxo-do-dia__finalize-row">
-                    <td colSpan={9}>
-                      <div className="fluxo-do-dia__finalize-form">
-                        <label>
-                          Duração (min)
-                          <input
-                            type="number"
-                            min={0}
-                            value={duracao}
-                            onChange={(e) => setDuracao(e.target.value)}
-                          />
-                        </label>
-                        <label>
-                          Observações
-                          <input
-                            type="text"
-                            value={observacoes}
-                            onChange={(e) => setObservacoes(e.target.value)}
-                          />
-                        </label>
-                        <Button
-                          type="button"
-                          disabled={isSaving}
-                          onClick={() => confirmFinalize(atendimento.id)}
-                        >
-                          Confirmar
-                        </Button>
-                        <Button type="button" variant="secondary" onClick={() => setFinalizingId(null)}>
-                          Cancelar
-                        </Button>
-                      </div>
-                    </td>
-                  </tr>
-                )}
               </Fragment>
             ))}
           </tbody>
         </Table>
+      )}
+
+      {finalizingAtendimento && (
+        <FinalizarAtendimentoModal
+          atendimento={finalizingAtendimento}
+          onClose={() => setFinalizingAtendimento(null)}
+          onFinalized={() => {
+            setFinalizingAtendimento(null);
+            onChanged();
+          }}
+        />
       )}
     </div>
   );

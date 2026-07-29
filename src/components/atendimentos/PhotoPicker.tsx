@@ -1,4 +1,5 @@
 import { useRef, type ChangeEvent } from "react";
+import { CameraIcon } from "../ui/icons";
 import "./PhotoPicker.css";
 
 interface PhotoPickerProps {
@@ -59,7 +60,7 @@ export function PhotoPicker({ photos, onChange }: PhotoPickerProps) {
             capture="environment"
             onChange={handleFiles}
           />
-          📷 Tirar foto
+          <CameraIcon /> Tirar foto
         </label>
         <label className="photo-picker__add">
           <input

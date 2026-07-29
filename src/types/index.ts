@@ -32,7 +32,7 @@ export interface UserCreateResult extends User {
   temporary_password: string;
 }
 
-export type PeriodFilter = "week" | "month";
+export type QuickPeriod = "day" | "week" | "month";
 
 export interface DailyPoint {
   date: string;
@@ -81,11 +81,14 @@ export interface Atendimento {
   funcionario_nome: string;
   status: AtendimentoStatus;
   termos_aceitos: boolean;
+  itens_declarados: string | null;
   fotos_count: number;
   iniciado_em: string;
   concluido_em: string | null;
   duracao_minutos: number | null;
   observacoes: string | null;
+  entrega_sem_cliente: boolean;
+  entrega_confirmada: boolean;
 }
 
 export interface FluxoDoDiaResponse {
