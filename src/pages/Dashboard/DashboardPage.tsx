@@ -1,54 +1,41 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
+import { CategoryBarChart } from "../../components/charts/CategoryBarChart";
 import { DailyLineChart } from "../../components/charts/DailyLineChart";
-import { ProductivityBarChart } from "../../components/charts/ProductivityBarChart";
+import { KpiAreaFilter } from "../../components/dashboard/KpiAreaFilter";
 import { MetricCard } from "../../components/dashboard/MetricCard";
 import { PeriodFilter, type PeriodMode } from "../../components/dashboard/PeriodFilter";
 import { PrevisaoChuva } from "../../components/dashboard/PrevisaoChuva";
 import { Card } from "../../components/ui/Card";
-import { Select } from "../../components/ui/Select";
-import { useAuth } from "../../hooks/useAuth";
-import { useDashboardData } from "../../hooks/useDashboardData";
-import { listUsers } from "../../services/api";
-import type { User } from "../../types";
-import { formatCurrency, formatDateBR, formatMinutes, formatNumber } from "../../utils/format";
+import { useLavagensKpis } from "../../hooks/useLavagensKpis";
+import type { KpiArea, KpiChartFormat } from "../../types";
+import { formatCurrency, formatDecimal, formatMinutes, formatNumber } from "../../utils/format";
 import "./DashboardPage.css";
 
 const TODAY = new Date().toISOString().slice(0, 10);
 
+const VALUE_FORMATTERS: Record<KpiChartFormat, (value: number) => string> = {
+  number: formatNumber,
+  currency: formatCurrency,
+  minutes: (value) => formatMinutes(value),
+  decimal: formatDecimal,
+};
+
 export function DashboardPage() {
-  const { user } = useAuth();
+  const [area, setArea] = useState<KpiArea>("eficiencia");
   const [periodMode, setPeriodMode] = useState<PeriodMode>("week");
   const [customStart, setCustomStart] = useState(TODAY);
   const [customEnd, setCustomEnd] = useState(TODAY);
-  const [employeeId, setEmployeeId] = useState("");
-  const [employees, setEmployees] = useState<User[]>([]);
 
-  useEffect(() => {
-    if (user?.role === "admin") {
-      listUsers().then((users) => setEmployees(users.filter((u) => u.role === "funcionario")));
-    }
-  }, [user?.role]);
-
-  const { metrics, isLoading, error } = useDashboardData(
+  const { data, isLoading, error } = useLavagensKpis(
     periodMode === "custom"
-      ? { startDate: customStart, endDate: customEnd, employeeId: employeeId || undefined }
-      : { period: periodMode, employeeId: employeeId || undefined },
+      ? { area, startDate: customStart, endDate: customEnd }
+      : { area, period: periodMode },
   );
-
-  const avgProductivity =
-    metrics && metrics.productivity.length > 0
-      ? metrics.productivity.reduce((sum, item) => sum + item.clients_served, 0) / metrics.productivity.length
-      : null;
 
   return (
     <div className="dashboard-page">
       <div className="dashboard-page__header">
         <h1 className="dashboard-page__title">Dashboard</h1>
-        {metrics && (
-          <p className="dashboard-page__period">
-            {formatDateBR(metrics.start_date)} — {formatDateBR(metrics.end_date)}
-          </p>
-        )}
       </div>
 
       <PrevisaoChuva />
@@ -56,21 +43,7 @@ export function DashboardPage() {
       <Card className="dashboard-page__filters">
         <span className="dashboard-page__filters-title">Filtros</span>
         <div className="dashboard-page__filters-row">
-          {user?.role === "admin" && (
-            <Select
-              label="Funcionário"
-              className="dashboard-page__employee-select"
-              value={employeeId}
-              onChange={(e) => setEmployeeId(e.target.value)}
-            >
-              <option value="">Todos os funcionários</option>
-              {employees.map((employee) => (
-                <option key={employee.id} value={employee.id}>
-                  {employee.name}
-                </option>
-              ))}
-            </Select>
-          )}
+          <KpiAreaFilter area={area} onAreaChange={setArea} />
           <PeriodFilter
             mode={periodMode}
             onModeChange={setPeriodMode}
@@ -86,43 +59,35 @@ export function DashboardPage() {
 
       {error && <p className="dashboard-page__error">{error}</p>}
 
-      {isLoading || !metrics ? (
-        <p className="dashboard-page__loading">Carregando métricas...</p>
+      {isLoading || !data ? (
+        <p className="dashboard-page__loading">Carregando KPIs...</p>
       ) : (
         <>
           <div className="dashboard-page__grid dashboard-page__grid--metrics">
-            <MetricCard label="Clientes atendidos" value={formatNumber(metrics.clients_served)} />
-            <MetricCard label="Faturamento" value={formatCurrency(metrics.revenue)} />
-            <MetricCard
-              label="Tempo médio de atendimento"
-              value={formatMinutes(metrics.avg_service_time_minutes)}
-            />
-            <MetricCard
-              label="Produtividade média"
-              value={avgProductivity === null ? "—" : `${formatNumber(Math.round(avgProductivity))} /func.`}
-              hint="atendimentos por funcionário no período"
-            />
+            {data.cards.map((card) => (
+              <MetricCard
+                key={card.label}
+                label={card.label}
+                value={card.value}
+                hint={card.hint ?? undefined}
+              />
+            ))}
           </div>
 
           <div className="dashboard-page__grid dashboard-page__grid--charts">
-            <Card>
-              <h2 className="dashboard-page__card-title">Clientes atendidos por dia</h2>
-              <DailyLineChart data={metrics.daily_series} dataKey="clients_served" color="series1" valueFormatter={formatNumber} />
-            </Card>
-            <Card>
-              <h2 className="dashboard-page__card-title">Faturamento por dia</h2>
-              <DailyLineChart data={metrics.daily_series} dataKey="revenue" color="series2" valueFormatter={formatCurrency} />
-            </Card>
+            {data.charts.map((chart) => (
+              <Card key={chart.title}>
+                <h2 className="dashboard-page__card-title">{chart.title}</h2>
+                {chart.points.length === 0 ? (
+                  <p className="dashboard-page__empty">Nenhum dado neste período.</p>
+                ) : chart.type === "line" ? (
+                  <DailyLineChart points={chart.points} valueFormatter={VALUE_FORMATTERS[chart.format]} />
+                ) : (
+                  <CategoryBarChart points={chart.points} valueFormatter={VALUE_FORMATTERS[chart.format]} />
+                )}
+              </Card>
+            ))}
           </div>
-
-          <Card>
-            <h2 className="dashboard-page__card-title">Produtividade por funcionário</h2>
-            {metrics.productivity.length === 0 ? (
-              <p className="dashboard-page__empty">Nenhum lançamento neste período.</p>
-            ) : (
-              <ProductivityBarChart data={metrics.productivity} />
-            )}
-          </Card>
         </>
       )}
     </div>

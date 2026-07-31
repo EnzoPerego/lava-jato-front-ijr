@@ -62,6 +62,11 @@ export function Sidebar() {
                 Tipos de Lavagem
               </NavLink>
             </li>
+            <li>
+              <NavLink to="/importar-base" className={linkClassName}>
+                Importar Base
+              </NavLink>
+            </li>
           </ul>
         </div>
       )}

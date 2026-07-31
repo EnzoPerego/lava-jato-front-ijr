@@ -1,13 +1,12 @@
 import { useEffect, useState } from "react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import type { DailyPoint } from "../../types";
+import type { KpiChartPoint } from "../../types";
 import { getChartColors } from "./chartColors";
 import "./charts.css";
 
 interface DailyLineChartProps {
-  data: DailyPoint[];
-  dataKey: "clients_served" | "revenue";
-  color: "series1" | "series2";
+  points: KpiChartPoint[];
+  color?: "series1" | "series2";
   valueFormatter: (value: number) => string;
 }
 
@@ -16,7 +15,7 @@ function formatDateShort(isoDate: string): string {
   return `${day}/${month}`;
 }
 
-export function DailyLineChart({ data, dataKey, color, valueFormatter }: DailyLineChartProps) {
+export function DailyLineChart({ points, color = "series1", valueFormatter }: DailyLineChartProps) {
   const [colors, setColors] = useState(() => getChartColors());
 
   useEffect(() => {
@@ -27,10 +26,10 @@ export function DailyLineChart({ data, dataKey, color, valueFormatter }: DailyLi
 
   return (
     <ResponsiveContainer width="100%" height={220}>
-      <LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
+      <LineChart data={points} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
         <CartesianGrid vertical={false} stroke={colors.grid} strokeDasharray="0" />
         <XAxis
-          dataKey="date"
+          dataKey="label"
           tickFormatter={formatDateShort}
           stroke={colors.axis}
           tick={{ fill: colors.textMuted, fontSize: 12 }}
@@ -59,7 +58,7 @@ export function DailyLineChart({ data, dataKey, color, valueFormatter }: DailyLi
         />
         <Line
           type="monotone"
-          dataKey={dataKey}
+          dataKey="value"
           stroke={strokeColor}
           strokeWidth={2}
           dot={{ r: 4, fill: strokeColor, stroke: colors.surface, strokeWidth: 2 }}

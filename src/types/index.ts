@@ -128,3 +128,39 @@ export interface EstatisticasAgendamento {
   taxa_cancelamento: number | null;
   total_resolvidos: number;
 }
+
+export type KpiArea =
+  | "eficiencia"
+  | "financeiro"
+  | "volume"
+  | "satisfacao"
+  | "produtividade"
+  | "consumo";
+
+export interface KpiCard {
+  label: string;
+  value: string;
+  hint: string | null;
+}
+
+export interface KpiChartPoint {
+  label: string;
+  value: number;
+}
+
+export type KpiChartFormat = "number" | "currency" | "minutes" | "decimal";
+
+export interface KpiChart {
+  type: "line" | "bar";
+  title: string;
+  format: KpiChartFormat;
+  points: KpiChartPoint[];
+}
+
+export interface DashboardKpiResponse {
+  area: KpiArea;
+  start_date: string;
+  end_date: string;
+  cards: KpiCard[];
+  charts: KpiChart[];
+}

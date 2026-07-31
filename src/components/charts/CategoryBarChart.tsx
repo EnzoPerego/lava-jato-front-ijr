@@ -1,28 +1,30 @@
 import { useEffect, useState } from "react";
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import type { EmployeeProductivity } from "../../types";
+import type { KpiChartPoint } from "../../types";
 import { getChartColors } from "./chartColors";
 import "./charts.css";
 
-interface ProductivityBarChartProps {
-  data: EmployeeProductivity[];
+interface CategoryBarChartProps {
+  points: KpiChartPoint[];
+  valueFormatter: (value: number) => string;
 }
 
-export function ProductivityBarChart({ data }: ProductivityBarChartProps) {
+export function CategoryBarChart({ points, valueFormatter }: CategoryBarChartProps) {
   const [colors, setColors] = useState(() => getChartColors());
 
   useEffect(() => {
     setColors(getChartColors());
   }, []);
 
-  const chartHeight = Math.max(160, data.length * 44);
+  const chartHeight = Math.max(160, points.length * 44);
 
   return (
     <ResponsiveContainer width="100%" height={chartHeight}>
-      <BarChart data={data} layout="vertical" margin={{ top: 8, right: 24, left: 8, bottom: 0 }}>
+      <BarChart data={points} layout="vertical" margin={{ top: 8, right: 24, left: 8, bottom: 0 }}>
         <CartesianGrid horizontal={false} stroke={colors.grid} />
         <XAxis
           type="number"
+          tickFormatter={valueFormatter}
           stroke={colors.axis}
           tick={{ fill: colors.textMuted, fontSize: 12 }}
           tickLine={false}
@@ -30,7 +32,7 @@ export function ProductivityBarChart({ data }: ProductivityBarChartProps) {
         />
         <YAxis
           type="category"
-          dataKey="employee_name"
+          dataKey="label"
           stroke={colors.axis}
           tick={{ fill: colors.textSecondary, fontSize: 13 }}
           tickLine={false}
@@ -38,7 +40,7 @@ export function ProductivityBarChart({ data }: ProductivityBarChartProps) {
           width={110}
         />
         <Tooltip
-          formatter={(value) => [`${value} clientes`, "Atendidos"]}
+          formatter={(value) => [valueFormatter(Number(value)), "Valor"]}
           contentStyle={{
             background: colors.surface,
             border: `1px solid ${colors.grid}`,
@@ -48,7 +50,7 @@ export function ProductivityBarChart({ data }: ProductivityBarChartProps) {
           itemStyle={{ color: colors.textSecondary }}
           labelStyle={{ color: colors.textMuted }}
         />
-        <Bar dataKey="clients_served" fill={colors.series1} radius={[0, 4, 4, 0]} maxBarSize={24} />
+        <Bar dataKey="value" fill={colors.series1} radius={[0, 4, 4, 0]} maxBarSize={24} />
       </BarChart>
     </ResponsiveContainer>
   );

@@ -32,10 +32,6 @@
   gap: var(--space-7);
 }
 
-.dashboard-page__employee-select {
-  min-width: 220px;
-}
-
 .dashboard-page__grid {
   display: grid;
   gap: var(--space-4);
@@ -69,10 +65,5 @@
 @media (max-width: 768px) {
   .dashboard-page__filters-row {
     gap: var(--space-4);
-  }
-
-  .dashboard-page__employee-select {
-    width: 100%;
-    min-width: 0;
   }
 }

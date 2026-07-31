@@ -3,9 +3,11 @@ import type {
   Agendamento,
   Atendimento,
   ClienteSugestao,
+  DashboardKpiResponse,
   DashboardMetrics,
   EstatisticasAgendamento,
   FluxoDoDiaResponse,
+  KpiArea,
   LoginResponse,
   QuickPeriod,
   TipoLavagem,
@@ -227,6 +229,42 @@ export async function getDashboardMetrics(query: DashboardMetricsQuery): Promise
 export async function getFluxoDia(date?: string): Promise<FluxoDoDiaResponse> {
   const { data } = await apiClient.get<FluxoDoDiaResponse>("/dashboard/fluxo-dia", {
     params: date ? { date } : undefined,
+  });
+  return data;
+}
+
+// --- lavagens (base histórica) ---
+
+export interface ImportarLavagensResponse {
+  linhas_novas: number;
+  linhas_existentes: number;
+  erros: string[];
+}
+
+export async function importarLavagens(arquivo: File): Promise<ImportarLavagensResponse> {
+  const formData = new FormData();
+  formData.append("arquivo", arquivo);
+  const { data } = await apiClient.post<ImportarLavagensResponse>("/lavagens/importar", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
+  return data;
+}
+
+export interface LavagensKpisQuery {
+  area: KpiArea;
+  period?: QuickPeriod;
+  startDate?: string;
+  endDate?: string;
+}
+
+export async function getLavagensKpis(query: LavagensKpisQuery): Promise<DashboardKpiResponse> {
+  const { data } = await apiClient.get<DashboardKpiResponse>("/lavagens/kpis", {
+    params: {
+      area: query.area,
+      period: query.period,
+      start_date: query.startDate,
+      end_date: query.endDate,
+    },
   });
   return data;
 }

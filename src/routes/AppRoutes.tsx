@@ -3,6 +3,7 @@ import { AppLayout } from "../components/layout/AppLayout";
 import { AgendaPage } from "../pages/Agenda/AgendaPage";
 import { AtendimentosPage } from "../pages/Atendimentos/AtendimentosPage";
 import { DashboardPage } from "../pages/Dashboard/DashboardPage";
+import { ImportarBasePage } from "../pages/ImportarBase/ImportarBasePage";
 import { LoginPage } from "../pages/Login/LoginPage";
 import { PerguntasPage } from "../pages/Perguntas/PerguntasPage";
 import { TiposLavagemPage } from "../pages/TiposLavagem/TiposLavagemPage";
@@ -38,6 +39,14 @@ export function AppRoutes() {
           element={
             <ProtectedRoute allowedRoles={["admin"]}>
               <TiposLavagemPage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/importar-base"
+          element={
+            <ProtectedRoute allowedRoles={["admin"]}>
+              <ImportarBasePage />
             </ProtectedRoute>
           }
         />
