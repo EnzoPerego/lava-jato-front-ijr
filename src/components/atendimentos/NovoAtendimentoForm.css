@@ -120,3 +120,13 @@
 .novo-atendimento-form__message--error {
   color: var(--color-status-critical);
 }
+
+.novo-atendimento-form__from-agendamento {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-page);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}

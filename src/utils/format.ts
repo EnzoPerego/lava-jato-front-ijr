@@ -22,3 +22,7 @@ export function formatDateBR(isoDate: string): string {
   const [year, month, day] = isoDate.split("-");
   return `${day}/${month}/${year}`;
 }
+
+export function formatPercent(value: number): string {
+  return `${Math.round(value * 100)}%`;
+}

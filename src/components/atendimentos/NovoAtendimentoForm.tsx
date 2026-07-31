@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { createAtendimento } from "../../services/api";
-import type { ClienteSugestao, TipoLavagem } from "../../types";
+import type { Agendamento, ClienteSugestao, TipoLavagem } from "../../types";
 import { formatCurrency } from "../../utils/format";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
@@ -14,6 +14,7 @@ import "./NovoAtendimentoForm.css";
 interface NovoAtendimentoFormProps {
   tipos: TipoLavagem[];
   onCreated: () => void;
+  initialFromAgendamento?: Agendamento | null;
 }
 
 const EMPTY_FORM = {
@@ -25,8 +26,18 @@ const EMPTY_FORM = {
   tipo_lavagem_id: "",
 };
 
-export function NovoAtendimentoForm({ tipos, onCreated }: NovoAtendimentoFormProps) {
-  const [form, setForm] = useState(EMPTY_FORM);
+export function NovoAtendimentoForm({ tipos, onCreated, initialFromAgendamento }: NovoAtendimentoFormProps) {
+  const [form, setForm] = useState(() =>
+    initialFromAgendamento
+      ? {
+          ...EMPTY_FORM,
+          cliente_nome: initialFromAgendamento.cliente_nome,
+          cliente_telefone: initialFromAgendamento.cliente_telefone,
+          tipo_lavagem_id: initialFromAgendamento.tipo_lavagem_id,
+        }
+      : EMPTY_FORM,
+  );
+  const [agendamentoId, setAgendamentoId] = useState(initialFromAgendamento?.id);
   const [termosAceitos, setTermosAceitos] = useState(false);
   const [assinatura, setAssinatura] = useState<string | null>(null);
   const [fotos, setFotos] = useState<string[]>([]);
@@ -68,9 +79,11 @@ export function NovoAtendimentoForm({ tipos, onCreated }: NovoAtendimentoFormPro
         assinatura_base64: assinatura,
         fotos_base64: fotos,
         itens_declarados: itensAbertos && itensTexto.trim() ? itensTexto.trim() : null,
+        agendamento_id: agendamentoId,
       });
       setMessage({ type: "success", text: "Atendimento iniciado com sucesso." });
       setForm(EMPTY_FORM);
+      setAgendamentoId(undefined);
       setTermosAceitos(false);
       setAssinatura(null);
       setFotos([]);
@@ -88,6 +101,12 @@ export function NovoAtendimentoForm({ tipos, onCreated }: NovoAtendimentoFormPro
 
   return (
     <form className="novo-atendimento-form" onSubmit={handleSubmit}>
+      {agendamentoId && (
+        <p className="novo-atendimento-form__from-agendamento">
+          Preenchido a partir de um agendamento — confira os dados antes de iniciar.
+        </p>
+      )}
+
       <div className="novo-atendimento-form__busca">
         <ClienteSearch onSelect={handleClienteSelect} />
       </div>

@@ -1,8 +1,10 @@
 import axios from "axios";
 import type {
+  Agendamento,
   Atendimento,
   ClienteSugestao,
   DashboardMetrics,
+  EstatisticasAgendamento,
   FluxoDoDiaResponse,
   LoginResponse,
   QuickPeriod,
@@ -144,6 +146,7 @@ export interface AtendimentoCreatePayload {
   assinatura_base64: string;
   fotos_base64: string[];
   itens_declarados: string | null;
+  agendamento_id?: string;
 }
 
 export async function createAtendimento(payload: AtendimentoCreatePayload): Promise<Atendimento> {
@@ -174,6 +177,30 @@ export async function finalizarAtendimento(
 export async function cancelarAtendimento(id: string): Promise<Atendimento> {
   const { data } = await apiClient.put<Atendimento>(`/atendimentos/${id}/cancelar`);
   return data;
+}
+
+// --- agenda ---
+
+export async function listAgendamentos(): Promise<Agendamento[]> {
+  const { data } = await apiClient.get<Agendamento[]>("/agendamentos");
+  return data;
+}
+
+export async function cancelarAgendamento(id: string): Promise<Agendamento> {
+  const { data } = await apiClient.put<Agendamento>(`/agendamentos/${id}/cancelar`);
+  return data;
+}
+
+export async function getEstatisticasAgendamento(): Promise<EstatisticasAgendamento> {
+  const { data } = await apiClient.get<EstatisticasAgendamento>("/agendamentos/estatisticas");
+  return data;
+}
+
+// --- perguntas (RAG interno) ---
+
+export async function perguntar(pergunta: string): Promise<string> {
+  const { data } = await apiClient.post<{ resposta: string }>("/perguntas", { pergunta });
+  return data.resposta;
 }
 
 // --- dashboard ---

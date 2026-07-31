@@ -35,6 +35,16 @@ export function Sidebar() {
               Atendimentos
             </NavLink>
           </li>
+          <li>
+            <NavLink to="/agenda" className={linkClassName}>
+              Agenda
+            </NavLink>
+          </li>
+          <li>
+            <NavLink to="/perguntas" className={linkClassName}>
+              Perguntas
+            </NavLink>
+          </li>
         </ul>
       </div>
 

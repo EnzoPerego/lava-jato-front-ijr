@@ -1,0 +1,54 @@
+.perguntas-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 640px;
+}
+
+.perguntas-page__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.perguntas-page__subtitle {
+  margin: calc(var(--space-4) * -1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.perguntas-page__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.perguntas-page__textarea {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+  font-family: inherit;
+  resize: vertical;
+}
+
+.perguntas-page__empty {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.perguntas-page__message {
+  font-size: var(--font-size-sm);
+  margin: 0;
+}
+
+.perguntas-page__message--error {
+  color: var(--color-status-critical);
+}
+
+.perguntas-page__resposta {
+  margin: 0;
+  font-size: var(--font-size-md);
+  line-height: 1.6;
+  white-space: pre-wrap;
+}

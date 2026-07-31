@@ -1,0 +1,80 @@
+.agenda-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.agenda-page__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.agenda-page__subtitle {
+  margin: calc(var(--space-4) * -1) 0 0;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.agenda-page__overview {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.agenda-page__calendario-card {
+  flex: 0 0 auto;
+}
+
+.agenda-page__empty {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.agenda-page__filtro {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.agenda-page__status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+}
+
+.agenda-page__status--agendado {
+  background: var(--color-status-warning);
+  color: var(--color-text-on-accent);
+}
+
+.agenda-page__status--convertido {
+  background: var(--color-status-good);
+  color: var(--color-text-on-accent);
+}
+
+.agenda-page__status--cancelado {
+  background: var(--color-border-strong);
+  color: var(--color-text-secondary);
+}
+
+.agenda-page__row-actions {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.agenda-page__link {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+  padding: 0;
+}
+
+.agenda-page__link--danger {
+  color: var(--color-status-critical);
+}

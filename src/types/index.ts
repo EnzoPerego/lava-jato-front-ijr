@@ -106,3 +106,25 @@ export interface ClienteSugestao {
   veiculo_modelo: string;
   veiculo_placa: string;
 }
+
+export type AgendamentoStatus = "agendado" | "convertido" | "cancelado";
+
+export interface Agendamento {
+  id: string;
+  cliente_nome: string;
+  cliente_telefone: string;
+  tipo_lavagem_id: string;
+  tipo_lavagem_nome: string;
+  data: string;
+  horario: string;
+  status: AgendamentoStatus;
+  origem: string;
+  atendimento_id: string | null;
+  created_at: string;
+}
+
+export interface EstatisticasAgendamento {
+  taxa_conversao: number | null;
+  taxa_cancelamento: number | null;
+  total_resolvidos: number;
+}
