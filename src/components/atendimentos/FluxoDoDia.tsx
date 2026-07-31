@@ -89,8 +89,8 @@ export function FluxoDoDia({ fluxo, onChanged }: FluxoDoDiaProps) {
             {fluxo.atendimentos.map((atendimento) => (
               <Fragment key={atendimento.id}>
                 <tr>
-                  <td>{formatHora(atendimento.iniciado_em)}</td>
-                  <td>
+                  <td data-label="Hora">{formatHora(atendimento.iniciado_em)}</td>
+                  <td data-label="Cliente">
                     {atendimento.cliente_nome}
                     {atendimento.itens_declarados && (
                       <span className="fluxo-do-dia__itens" title={atendimento.itens_declarados}>
@@ -98,18 +98,18 @@ export function FluxoDoDia({ fluxo, onChanged }: FluxoDoDiaProps) {
                       </span>
                     )}
                   </td>
-                  <td>
+                  <td data-label="Veículo">
                     {atendimento.veiculo_modelo} — {atendimento.veiculo_placa}
                   </td>
-                  <td>{atendimento.tipo_lavagem_nome}</td>
-                  <td>{formatCurrency(atendimento.valor)}</td>
-                  <td>{atendimento.funcionario_nome}</td>
-                  <td>
+                  <td data-label="Tipo">{atendimento.tipo_lavagem_nome}</td>
+                  <td data-label="Valor">{formatCurrency(atendimento.valor)}</td>
+                  <td data-label="Funcionário">{atendimento.funcionario_nome}</td>
+                  <td data-label="Status">
                     <span className={`fluxo-do-dia__status fluxo-do-dia__status--${atendimento.status}`}>
                       {STATUS_LABEL[atendimento.status]}
                     </span>
                   </td>
-                  <td>
+                  <td data-label="Fotos">
                     {atendimento.fotos_count > 0 ? (
                       <button
                         type="button"

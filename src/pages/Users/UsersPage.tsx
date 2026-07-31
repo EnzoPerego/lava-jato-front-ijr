@@ -106,11 +106,11 @@ export function UsersPage() {
           <tbody>
             {users.map((user) => (
               <tr key={user.id}>
-                <td>{user.name}</td>
-                <td>{user.email}</td>
-                <td>{ROLE_LABEL[user.role]}</td>
-                <td>{user.active ? "Ativo" : "Inativo"}</td>
-                <td>{formatDateBR(user.created_at.slice(0, 10))}</td>
+                <td data-label="Nome">{user.name}</td>
+                <td data-label="E-mail">{user.email}</td>
+                <td data-label="Papel">{ROLE_LABEL[user.role]}</td>
+                <td data-label="Status">{user.active ? "Ativo" : "Inativo"}</td>
+                <td data-label="Desde">{formatDateBR(user.created_at.slice(0, 10))}</td>
                 <td className="users-page__row-actions">
                   <button type="button" className="users-page__link" onClick={() => handleResetPassword(user.id)}>
                     Resetar senha

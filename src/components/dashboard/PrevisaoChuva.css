@@ -1,0 +1,107 @@
+.previsao-chuva {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.previsao-chuva__titulo {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+}
+
+.previsao-chuva__aviso {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-status-warning) 15%, var(--color-surface));
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.previsao-chuva__faixa {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: var(--space-2);
+}
+
+.previsao-chuva__dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-page);
+  color: var(--color-text-secondary);
+}
+
+.previsao-chuva__dia-semana {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.previsao-chuva__dia-data {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.previsao-chuva__dia--bucket-0 {
+  background: var(--color-page);
+  color: var(--color-text-secondary);
+}
+
+.previsao-chuva__dia--bucket-1 {
+  background: var(--brand-blue-100);
+  color: var(--color-text-primary);
+}
+
+.previsao-chuva__dia--bucket-2 {
+  background: var(--brand-blue-200);
+  color: var(--color-text-primary);
+}
+
+.previsao-chuva__dia--bucket-3 {
+  background: var(--brand-blue-500);
+  color: var(--color-text-on-accent);
+  border-color: var(--brand-blue-500);
+}
+
+.previsao-chuva__dia--bucket-4 {
+  background: var(--brand-blue-700);
+  color: var(--color-text-on-accent);
+  border-color: var(--brand-blue-700);
+}
+
+.previsao-chuva__dia--bucket-5 {
+  background: var(--brand-blue-900);
+  color: var(--color-text-on-accent);
+  border-color: var(--brand-blue-900);
+}
+
+.previsao-chuva__legenda {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.previsao-chuva__legenda-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--color-border);
+}
+
+@media (max-width: 640px) {
+  .previsao-chuva__faixa {
+    grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  }
+}

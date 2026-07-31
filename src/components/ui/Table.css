@@ -25,3 +25,63 @@
 .ui-table tbody tr:hover {
   background: var(--color-page);
 }
+
+/* telas estreitas: em vez de forçar scroll horizontal numa tabela de muitas
+   colunas, cada linha vira um cartãozinho com rótulo + valor empilhados */
+@media (max-width: 640px) {
+  .ui-table-wrapper {
+    overflow-x: visible;
+  }
+
+  .ui-table thead {
+    display: none;
+  }
+
+  .ui-table,
+  .ui-table tbody,
+  .ui-table tr,
+  .ui-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .ui-table tr {
+    margin-bottom: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+
+  .ui-table tr:last-child {
+    margin-bottom: 0;
+  }
+
+  .ui-table td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    white-space: normal;
+    text-align: right;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ui-table td:last-child {
+    border-bottom: none;
+  }
+
+  .ui-table td[data-label]::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    color: var(--color-text-muted);
+    text-align: left;
+  }
+
+  .ui-table td:not([data-label]) {
+    justify-content: flex-start;
+  }
+}

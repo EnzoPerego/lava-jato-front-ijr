@@ -43,3 +43,29 @@ export function BagIcon(props: SVGProps<SVGSVGElement>) {
     </IconBase>
   );
 }
+
+export function SunIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M12 2.5v2.5M12 19v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M2.5 12H5M19 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8" />
+    </IconBase>
+  );
+}
+
+export function CloudIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <path d="M7 18a4.5 4.5 0 0 1-.5-8.97A5.5 5.5 0 0 1 17.2 8.1 4 4 0 0 1 16.5 16H7Z" />
+    </IconBase>
+  );
+}
+
+export function RainIcon(props: SVGProps<SVGSVGElement>) {
+  return (
+    <IconBase {...props}>
+      <path d="M7 14.5a4.5 4.5 0 0 1-.5-8.97A5.5 5.5 0 0 1 17.2 4.6 4 4 0 0 1 16.5 12.5H7Z" />
+      <path d="M8 17.5 7 20M12.5 17.5l-1 2.5M17 17.5l-1 2.5" />
+    </IconBase>
+  );
+}

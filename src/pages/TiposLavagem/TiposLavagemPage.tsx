@@ -91,8 +91,8 @@ export function TiposLavagemPage() {
           <tbody>
             {tipos.map((tipo) => (
               <tr key={tipo.id}>
-                <td>{tipo.nome}</td>
-                <td>
+                <td data-label="Nome">{tipo.nome}</td>
+                <td data-label="Preço">
                   <input
                     type="number"
                     min={0}
@@ -102,7 +102,7 @@ export function TiposLavagemPage() {
                     onBlur={(e) => handlePriceChange(tipo, e.target.value)}
                   />
                 </td>
-                <td>{tipo.ativo ? "Ativo" : "Inativo"}</td>
+                <td data-label="Status">{tipo.ativo ? "Ativo" : "Inativo"}</td>
                 <td>
                   <button
                     type="button"

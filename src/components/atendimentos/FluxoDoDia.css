@@ -36,7 +36,8 @@
 
 .fluxo-do-dia__row-actions {
   display: flex;
-  gap: var(--space-3);
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
 }
 
 .fluxo-do-dia__link {

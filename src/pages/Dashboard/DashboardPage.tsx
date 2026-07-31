@@ -3,6 +3,7 @@ import { DailyLineChart } from "../../components/charts/DailyLineChart";
 import { ProductivityBarChart } from "../../components/charts/ProductivityBarChart";
 import { MetricCard } from "../../components/dashboard/MetricCard";
 import { PeriodFilter, type PeriodMode } from "../../components/dashboard/PeriodFilter";
+import { PrevisaoChuva } from "../../components/dashboard/PrevisaoChuva";
 import { Card } from "../../components/ui/Card";
 import { Select } from "../../components/ui/Select";
 import { useAuth } from "../../hooks/useAuth";
@@ -49,6 +50,8 @@ export function DashboardPage() {
           </p>
         )}
       </div>
+
+      <PrevisaoChuva />
 
       <Card className="dashboard-page__filters">
         <span className="dashboard-page__filters-title">Filtros</span>

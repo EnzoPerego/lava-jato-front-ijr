@@ -106,12 +106,12 @@ export function AgendaPage() {
             <tbody>
               {visibleAgendamentos.map((agendamento) => (
                 <tr key={agendamento.id}>
-                  <td>{formatDateBR(agendamento.data)}</td>
-                  <td>{agendamento.horario}</td>
-                  <td>{agendamento.cliente_nome}</td>
-                  <td>{agendamento.cliente_telefone}</td>
-                  <td>{agendamento.tipo_lavagem_nome}</td>
-                  <td>
+                  <td data-label="Data">{formatDateBR(agendamento.data)}</td>
+                  <td data-label="Horário">{agendamento.horario}</td>
+                  <td data-label="Cliente">{agendamento.cliente_nome}</td>
+                  <td data-label="Telefone">{agendamento.cliente_telefone}</td>
+                  <td data-label="Serviço">{agendamento.tipo_lavagem_nome}</td>
+                  <td data-label="Status">
                     <span className={`agenda-page__status agenda-page__status--${agendamento.status}`}>
                       {STATUS_LABEL[agendamento.status]}
                     </span>
