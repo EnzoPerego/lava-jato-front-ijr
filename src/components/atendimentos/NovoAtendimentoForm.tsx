@@ -5,7 +5,7 @@ import { formatCurrency } from "../../utils/format";
 import { Button } from "../ui/Button";
 import { Input } from "../ui/Input";
 import { Select } from "../ui/Select";
-import { LockIcon } from "../ui/icons";
+import { BagIcon, LockIcon } from "../ui/icons";
 import { ClienteSearch } from "./ClienteSearch";
 import { PhotoPicker } from "./PhotoPicker";
 import { SignaturePad } from "./SignaturePad";
@@ -38,10 +38,9 @@ export function NovoAtendimentoForm({ tipos, onCreated, initialFromAgendamento }
       : EMPTY_FORM,
   );
   const [agendamentoId, setAgendamentoId] = useState(initialFromAgendamento?.id);
-  const [termosAceitos, setTermosAceitos] = useState(false);
   const [assinatura, setAssinatura] = useState<string | null>(null);
   const [fotos, setFotos] = useState<string[]>([]);
-  const [itensAbertos, setItensAbertos] = useState(false);
+  const [itensResposta, setItensResposta] = useState<"sim" | "nao" | null>(null);
   const [itensTexto, setItensTexto] = useState("");
   const [itensTravados, setItensTravados] = useState(false);
   const [signatureKey, setSignatureKey] = useState(0);
@@ -49,7 +48,9 @@ export function NovoAtendimentoForm({ tipos, onCreated, initialFromAgendamento }
   const [message, setMessage] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
   const tipoSelecionado = tipos.find((tipo) => tipo.id === form.tipo_lavagem_id) ?? null;
-  const canSubmit = termosAceitos && !!assinatura && !!form.tipo_lavagem_id;
+  const itensRespondido =
+    itensResposta === "nao" || (itensResposta === "sim" && itensTexto.trim().length > 0);
+  const canSubmit = !!assinatura && !!form.tipo_lavagem_id && itensRespondido;
 
   function handleClienteSelect(cliente: ClienteSugestao) {
     setForm({
@@ -75,19 +76,18 @@ export function NovoAtendimentoForm({ tipos, onCreated, initialFromAgendamento }
         veiculo_modelo: form.veiculo_modelo,
         veiculo_placa: form.veiculo_placa,
         tipo_lavagem_id: form.tipo_lavagem_id,
-        termos_aceitos: termosAceitos,
+        termos_aceitos: true,
         assinatura_base64: assinatura,
         fotos_base64: fotos,
-        itens_declarados: itensAbertos && itensTexto.trim() ? itensTexto.trim() : null,
+        itens_declarados: itensResposta === "sim" && itensTexto.trim() ? itensTexto.trim() : null,
         agendamento_id: agendamentoId,
       });
       setMessage({ type: "success", text: "Atendimento iniciado com sucesso." });
       setForm(EMPTY_FORM);
       setAgendamentoId(undefined);
-      setTermosAceitos(false);
       setAssinatura(null);
       setFotos([]);
-      setItensAbertos(false);
+      setItensResposta(null);
       setItensTexto("");
       setItensTravados(false);
       setSignatureKey((key) => key + 1);
@@ -168,25 +168,78 @@ export function NovoAtendimentoForm({ tipos, onCreated, initialFromAgendamento }
       </div>
 
       <div className="novo-atendimento-form__itens">
-        <span className="ui-field__label">Pertences no veículo</span>
-        <button
-          type="button"
-          className="novo-atendimento-form__itens-toggle"
-          disabled={itensTravados}
-          onClick={() => setItensAbertos((open) => !open)}
-        >
-          {itensAbertos ? "Cancelar declaração" : "Estou deixando algo no carro"}
-        </button>
-        {itensAbertos && (
-          <textarea
-            className="novo-atendimento-form__itens-texto"
-            placeholder="O que está sendo deixado? (ex: notebook no banco de trás)"
-            value={itensTexto}
-            onChange={(e) => setItensTexto(e.target.value)}
-            disabled={itensTravados}
-            rows={2}
-          />
+        <span className="ui-field__label novo-atendimento-form__itens-label">
+          <BagIcon /> Pertences no veículo
+        </span>
+
+        {itensResposta === null && (
+          <div className="novo-atendimento-form__itens-pergunta">
+            <p className="novo-atendimento-form__itens-pergunta-texto">
+              O cliente está deixando algum pertence de valor no carro?
+            </p>
+            <div className="novo-atendimento-form__itens-opcoes">
+              <button
+                type="button"
+                className="novo-atendimento-form__itens-opcao"
+                onClick={() => setItensResposta("sim")}
+              >
+                Sim
+              </button>
+              <button
+                type="button"
+                className="novo-atendimento-form__itens-opcao"
+                onClick={() => setItensResposta("nao")}
+              >
+                Não, nada de valor
+              </button>
+            </div>
+            <p className="novo-atendimento-form__itens-hint">
+              Isso protege você e o cliente em caso de dúvida depois.
+            </p>
+          </div>
         )}
+
+        {itensResposta === "sim" && (
+          <div className="novo-atendimento-form__itens-detalhe">
+            <textarea
+              className="novo-atendimento-form__itens-texto"
+              placeholder="O que está sendo deixado? (ex: notebook no banco de trás)"
+              value={itensTexto}
+              onChange={(e) => setItensTexto(e.target.value)}
+              disabled={itensTravados}
+              rows={2}
+              autoFocus
+            />
+            {!itensTravados && (
+              <button
+                type="button"
+                className="novo-atendimento-form__itens-mudar"
+                onClick={() => {
+                  setItensResposta(null);
+                  setItensTexto("");
+                }}
+              >
+                Mudar resposta
+              </button>
+            )}
+          </div>
+        )}
+
+        {itensResposta === "nao" && (
+          <div className="novo-atendimento-form__itens-confirmado">
+            <span>Nenhum item declarado</span>
+            {!itensTravados && (
+              <button
+                type="button"
+                className="novo-atendimento-form__itens-mudar"
+                onClick={() => setItensResposta(null)}
+              >
+                Mudar resposta
+              </button>
+            )}
+          </div>
+        )}
+
         {itensTravados && (
           <span className="novo-atendimento-form__itens-lock">
             <LockIcon /> Travado após o início da assinatura
@@ -195,13 +248,8 @@ export function NovoAtendimentoForm({ tipos, onCreated, initialFromAgendamento }
       </div>
 
       <div className="novo-atendimento-form__termos">
-        <label className="novo-atendimento-form__checkbox">
-          <input
-            type="checkbox"
-            checked={termosAceitos}
-            onChange={(e) => setTermosAceitos(e.target.checked)}
-          />
-          Li e concordo com os{" "}
+        <p className="novo-atendimento-form__termos-texto">
+          Ao assinar abaixo, o cliente confirma que leu e concorda com os{" "}
           <a
             href="/termos.pdf"
             target="_blank"
@@ -210,12 +258,20 @@ export function NovoAtendimentoForm({ tipos, onCreated, initialFromAgendamento }
           >
             Termos e Condições
           </a>
-        </label>
+          .
+        </p>
       </div>
 
       <div className="novo-atendimento-form__signature">
         <span className="ui-field__label">Assinatura do cliente</span>
-        <SignaturePad key={signatureKey} onChange={setAssinatura} onStart={() => setItensTravados(true)} />
+        <SignaturePad
+          key={signatureKey}
+          onChange={setAssinatura}
+          onStart={() => {
+            setItensTravados(true);
+            setItensResposta((atual) => atual ?? "nao");
+          }}
+        />
       </div>
 
       <div className="novo-atendimento-form__actions">

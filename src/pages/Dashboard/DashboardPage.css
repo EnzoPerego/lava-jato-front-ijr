@@ -65,3 +65,14 @@
   color: var(--color-text-muted);
   font-size: var(--font-size-sm);
 }
+
+@media (max-width: 768px) {
+  .dashboard-page__filters-row {
+    gap: var(--space-4);
+  }
+
+  .dashboard-page__employee-select {
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -42,10 +42,40 @@
   max-width: 480px;
 }
 
-.novo-atendimento-form__itens-toggle {
-  padding: var(--space-2) var(--space-3);
+.novo-atendimento-form__itens-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.novo-atendimento-form__itens-pergunta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-page);
+  max-width: 480px;
+}
+
+.novo-atendimento-form__itens-pergunta-texto {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.novo-atendimento-form__itens-opcoes {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.novo-atendimento-form__itens-opcao {
+  padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   background: var(--color-surface);
   font-size: var(--font-size-sm);
   font-weight: 600;
@@ -53,14 +83,42 @@
   cursor: pointer;
 }
 
-.novo-atendimento-form__itens-toggle:hover:not(:disabled) {
+.novo-atendimento-form__itens-opcao:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
 
-.novo-atendimento-form__itens-toggle:disabled {
-  cursor: not-allowed;
-  opacity: 0.6;
+.novo-atendimento-form__itens-hint {
+  margin: 0;
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.novo-atendimento-form__itens-detalhe {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+  max-width: 480px;
+}
+
+.novo-atendimento-form__itens-confirmado {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.novo-atendimento-form__itens-mudar {
+  border: none;
+  background: none;
+  color: var(--color-primary);
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
 }
 
 .novo-atendimento-form__itens-texto {
@@ -87,10 +145,8 @@
   font-weight: 600;
 }
 
-.novo-atendimento-form__checkbox {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+.novo-atendimento-form__termos-texto {
+  margin: 0;
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
 }

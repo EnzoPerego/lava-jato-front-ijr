@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent, type TouchEvent } from "react";
 import carBlueprint from "../../assets/defarc.png";
 import carPhoto from "../../assets/def2026.png";
 import "./CarRevealHero.css";
@@ -288,12 +288,12 @@ export function CarRevealHero() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  function handleMove(event: MouseEvent<SVGSVGElement>) {
+  function handleClientPoint(clientX: number, clientY: number) {
     const svg = svgRef.current;
     if (!svg) return;
     const point = svg.createSVGPoint();
-    point.x = event.clientX;
-    point.y = event.clientY;
+    point.x = clientX;
+    point.y = clientY;
     const ctm = svg.getScreenCTM();
     if (!ctm) return;
     const local = point.matrixTransform(ctm.inverse());
@@ -309,12 +309,24 @@ export function CarRevealHero() {
     });
   }
 
+  function handleMove(event: MouseEvent<SVGSVGElement>) {
+    handleClientPoint(event.clientX, event.clientY);
+  }
+
   function handleLeave() {
     window.clearTimeout(realTrackerRef.current.idleTimer);
     realTrackerRef.current = createTracker();
     setIntensity(0);
     stopAutoSweep();
     scheduleNextWave(AUTO_IDLE_DELAY);
+  }
+
+  function handleTouchMove(event: TouchEvent<SVGSVGElement>) {
+    const touch = event.touches[0];
+    if (!touch) return;
+    // evita rolar a página enquanto o dedo desliza sobre o carro
+    event.preventDefault();
+    handleClientPoint(touch.clientX, touch.clientY);
   }
 
   return (
@@ -324,8 +336,10 @@ export function CarRevealHero() {
       viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleLeave}
       role="img"
-      aria-label="Ilustração de um veículo — mexa o mouse sobre ele para revelar detalhes"
+      aria-label="Ilustração de um veículo — mexa o mouse ou o dedo sobre ele para revelar detalhes"
     >
       <defs>
         {/* filtro "goo": borra e depois endurece o alfa, então as bolhas se
